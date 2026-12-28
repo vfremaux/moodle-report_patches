@@ -17,11 +17,15 @@
 /**
  * Manage patches in Moodle code.
  *
- * @author Valery Fremaux valery@valeisti.fr
- * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
- * @package report_patches
- * @category report
+ * @package     report_patches
+ * @author      Valery Fremaux valery.fremaux@gmail.com
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 define('NO_OUTPUT_BUFFERING', true);
 
@@ -49,7 +53,7 @@ if ($action == 'scan') {
 }
 
 // Print the header.
-admin_externalpage_setup('reportsecurity', '', null, '', array('pagelayout' => 'report'));
+admin_externalpage_setup('reportsecurity', '', null, '', ['pagelayout' => 'report']);
 echo $OUTPUT->header();
 
 echo $OUTPUT->heading(get_string('patchesreport', 'report_patches'));
@@ -58,7 +62,7 @@ echo $OUTPUT->heading(get_string('patchlist', 'report_patches'), 2);
 
 $order = optional_param('order', 'path', PARAM_TEXT);
 
-$patches = $DB->get_records('report_patches', array(), $order);
+$patches = $DB->get_records('report_patches', [], $order);
 
 $locationstr = get_string('location', 'report_patches');
 $startlinestr = get_string('startline', 'report_patches');
@@ -68,14 +72,14 @@ $orderbypathstr = get_string('orderbypath', 'report_patches');
 $orderbyfeaturestr = get_string('orderbyfeature', 'report_patches');
 
 if ($order != 'path') {
-    $locationurl = new moodle_url('/report/patches/index.php', array('order' => 'path'));
+    $locationurl = new moodle_url('/report/patches/index.php', ['order' => 'path']);
     $locationlink = '<a href="'.$locationurl.'" title="'.$orderbypathstr.'" >'.$locationstr.'</a>';
 } else {
     $locationlink = $locationstr;
 }
 
 if ($order != 'comment') {
-    $purposeurl = new moodle_url('/report/patches/index.php', array('order' => 'comment'));
+    $purposeurl = new moodle_url('/report/patches/index.php', ['order' => 'comment']);
     $purposelink = '<a href="'.$purposeurl.'" title="'.$orderbyfeaturestr.'" >'.$purposestr.'</a>';
 } else {
     $purposelink = $locationstr;
@@ -83,10 +87,10 @@ if ($order != 'comment') {
 
 $table = new html_table();
 
-$table->head = array("<b>$locationlink</b>", "<b>$startlinestr</b>", "<b>$endlinestr</b>", "<b>$purposelink</b>");
+$table->head = ["<b>$locationlink</b>", "<b>$startlinestr</b>", "<b>$endlinestr</b>", "<b>$purposelink</b>"];
 $table->width = "100%";
-$table->size = array('50%', '5%', '5%', '40%');
-$table->align = array('left', 'left', 'left', 'left');
+$table->size = ['50%', '5%', '5%', '40%'];
+$table->align = ['left', 'left', 'left', 'left'];
 
 $buffer = '';
 
@@ -97,7 +101,7 @@ if (!empty($patches)) {
         } else {
             $buffer = $patch->$order;
         }
-        $table->data[] = array($patch->path, $patch->linestart, $patch->lineend, $patch->comment);
+        $table->data[] = [$patch->path, $patch->linestart, $patch->lineend, $patch->comment];
     }
     echo html_writer::table($table);
 } else {
@@ -105,7 +109,7 @@ if (!empty($patches)) {
 }
 
 echo '<p><center>';
-$buttonurl = new moodle_url('/report/patches/index.php', array('what' => 'scan'));
+$buttonurl = new moodle_url('/report/patches/index.php', ['what' => 'scan']);
 echo $OUTPUT->single_button($buttonurl, get_string('scan', 'report_patches'));
 echo '</center></p>';
 

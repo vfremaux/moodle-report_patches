@@ -22,7 +22,7 @@
  * - su to apache account or sudo before execution
  * - not compatible with Windows platform
  *
- * @package    local_vmoodle
+ * @package    report_patches
  * @category local
  * @subpackage cli
  * @revised by Valery Fremaux for VMoodle upgrades
@@ -30,17 +30,24 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+// This is a CLI entry point : config.php is loaded once the CLI environment is prepared.
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
+
 // Force OPcache reset if used, we do not want any stale caches
 // When detecting if upgrade necessary or when running upgrade.
 if (function_exists('opcache_reset') && !isset($_SERVER['REMOTE_ADDR'])) {
     opcache_reset();
 }
 
-global $CLI_VMOODLE_PRECHECK;
+global $clivmoodleprecheck;
 
 define('CLI_SCRIPT', true);
 define('CACHE_DISABLE_ALL', true);
-$CLI_VMOODLE_PRECHECK = true;
+$clivmoodleprecheck = true;
 
 // Force first config to be minimal.
 
@@ -56,14 +63,14 @@ require_once($CFG->dirroot.'/lib/clilib.php');
 
 // Now get cli options.
 list($options, $unrecognized) = cli_get_params(
-    array('host'              => false,
+    ['host'              => false,
           'debug'             => false,
-          'help'              => false
-    ),
-    array('h' => 'help',
+          'help'              => false,
+    ],
+    ['h' => 'help',
           'H' => 'host',
-          'd' => 'debug'
-    )
+          'd' => 'debug',
+    ]
 );
 
 $interactive = empty($options['non-interactive']);

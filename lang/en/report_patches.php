@@ -21,9 +21,11 @@
  * @category report
  */
 
-// Privacy.
-$string['privacy:metadata'] = "The Patch Report does not store any data belonging to users";
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+// Privacy.
 $string['config_patches_closepattern'] = 'Patch closing pattern';
 $string['config_patches_openpattern'] = 'Patch opening pattern';
 $string['config_patches_scanexcludes'] = 'Scanner exclusion patterns';
@@ -33,13 +35,15 @@ $string['desc_patches_scanexcludes'] = 'Enter a space separated list of patterns
 $string['endline'] = 'End';
 $string['location'] = 'File';
 $string['nopatches'] = 'No patches found';
-$string['orderbypath'] = 'Order by path';
 $string['orderbyfeature'] = 'Order by feature';
+$string['orderbypath'] = 'Order by path';
 $string['patches'] = 'Core Patchs';
-$string['pluginname'] = 'Core Patchs';
 $string['patchesreport'] = 'Patch report';
 $string['patchessettings'] = 'Patch scanner settings';
 $string['patchlist'] = 'Non standard patch list';
+$string['pluginname'] = 'Core Patchs';
+$string['privacy:metadata'] = "The Patch Report does not store any data belonging to users";
+
 $string['purpose'] = 'Purpose';
 $string['scan'] = 'Scan the codebase for patches';
 $string['startline'] = 'Start';

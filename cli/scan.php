@@ -28,11 +28,18 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-global $CLI_VMOODLE_PRECHECK;
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+// This is a CLI entry point : config.php is loaded once the CLI environment is prepared.
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
+
+global $clivmoodleprecheck;
 
 define('CLI_SCRIPT', true);
 define('CACHE_DISABLE_ALL', true);
-$CLI_VMOODLE_PRECHECK = true;
+$clivmoodleprecheck = true;
 
 // Force first config to be minimal.
 
@@ -48,14 +55,14 @@ require_once($CFG->dirroot.'/lib/clilib.php');
 
 // Now get cli options.
 list($options, $unrecognized) = cli_get_params(
-    array('host'              => false,
+    ['host'              => false,
           'verbose'           => false,
           'help'              => false,
-          'config'            => false),
-    array('h' => 'help',
+          'config'            => false],
+    ['h' => 'help',
           'H' => 'host',
           'v' => 'verbose',
-          'c' => 'config')
+          'c' => 'config']
 );
 
 if ($unrecognized) {
