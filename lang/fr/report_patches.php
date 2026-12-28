@@ -21,6 +21,10 @@
  * @category report
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
 $string['config_patches_closepattern'] = 'Motif de fermeture du patch';
 $string['config_patches_openpattern'] = 'Motif d\'ouverture du patch';
 $string['config_patches_scanexcludes'] = 'Motifs d\'exclusion du scanner';

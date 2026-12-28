@@ -14,10 +14,24 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
+/**
+ * Privacy provider.
+ *
+ * @package     report_patches
+ * @author      Valery Fremaux valery.fremaux@gmail.com
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
+ */
+
 namespace report_patches\privacy;
 
-defined('MOODLE_INTERNAL') || die();
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Provider class.
+ */
 class provider implements \core_privacy\local\metadata\null_provider {
     /**
      * Get the language string identifier with the component's language

@@ -17,11 +17,15 @@
 /**
  * Manage patches in Moodle code.
  *
- * @author Valery Fremaux valery@valeisti.fr
- * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
- * @package report_patches
- * @category report
+ * @package     report_patches
+ * @author      Valery Fremaux valery.fremaux@gmail.com
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
+ * @license     http://www.gnu.org/copyleft/gpl.html GNU Public License
  */
+
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 define('NO_OUTPUT_BUFFERING', true);
 

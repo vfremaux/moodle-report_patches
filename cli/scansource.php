@@ -30,6 +30,13 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+// Abusive PSR12 rule : adds useless spaces in string concatenation.
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
+// phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+
+// This is a CLI entry point : config.php is loaded once the CLI environment is prepared.
+// phpcs:disable moodle.Files.MoodleInternal.MoodleInternalGlobalState
+
 // Force OPcache reset if used, we do not want any stale caches
 // When detecting if upgrade necessary or when running upgrade.
 if (function_exists('opcache_reset') && !isset($_SERVER['REMOTE_ADDR'])) {
