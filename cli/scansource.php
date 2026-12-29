@@ -23,9 +23,8 @@
  * - not compatible with Windows platform
  *
  * @package    report_patches
- * @category local
  * @subpackage cli
- * @revised by Valery Fremaux for VMoodle upgrades
+ * @author     Valery Fremaux (revised for VMoodle upgrades)
  * @copyright  2009 Petr Skoda (http://skodak.org)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

@@ -20,13 +20,18 @@
  * @author Valery Fremaux valery@edunao.com
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  * @package report_patches
- * @category report
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
+/**
+ * Xmldb report patches upgrade.
+ * @param mixed $oldversion
+ * @return mixed
+ */
 function xmldb_report_patches_upgrade($oldversion = 0) {
     global $DB, $CFG;
 

@@ -15,15 +15,18 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Local library functions of the report_patches plugin.
+ *
  * @author Valery Fremaux valery@valeisti.fr
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  * @package report_patches
- * @category report
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceBefore
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
+// phpcs:disable moodle.Commenting.ValidTags.Invalid
 
 define('IDLE', 0);
 define('START_MATCHED', 1);
@@ -31,6 +34,9 @@ define('END_MATCHED', 2);
 
 /**
  * scans the complete code base for patches
+ * @SuppressWarnings(PHPMD.CyclomaticComplexity)
+ * @SuppressWarnings(PHPMD.NPathComplexity)
+ * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
  */
 function report_patches_scan($path) {
     global $CFG, $DB;
@@ -47,11 +53,11 @@ function report_patches_scan($path) {
         $excludepatterns = explode(' ', @$config->scanexcludes);
 
         // Some standard.
-        $excludepatterns[] = '__patch'; // Patch meta files
-        $excludepatterns[] = '__extras'; // Patch meta files
-        $excludepatterns[] = '__other'; // Patch meta files
-        $excludepatterns[] = '__reference'; // Reference meta files
-        $excludepatterns[] = '__customscripts'; // Customscripts meta files
+        $excludepatterns[] = '__patch'; // Patch meta files.
+        $excludepatterns[] = '__extras'; // Patch meta files.
+        $excludepatterns[] = '__other'; // Patch meta files.
+        $excludepatterns[] = '__reference'; // Reference meta files.
+        $excludepatterns[] = '__customscripts'; // Customscripts meta files.
         $excludepatterns[] = '^x_.*';
         $excludepatterns[] = '^pix$';
         $excludepatterns[] = '^CVS$';
@@ -105,7 +111,7 @@ function report_patches_scan($path) {
                             $state = END_MATCHED;
                             $patchrec->lineend = $i + 1;
                             if (!$DB->insert_record('report_patches', $patchrec)) {
-                                print_error('errorcouldnotinsert', 'report_patches');
+                                throw new moodle_exception('errorcouldnotinsert', 'report_patches');
                             }
                         }
                         break;

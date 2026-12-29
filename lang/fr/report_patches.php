@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Language strings of the report_patches plugin.
+ *
  * @author Valery Fremaux valery@valeisti.fr
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  * @package report_patches
- * @category report
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.

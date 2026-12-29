@@ -23,9 +23,9 @@
  * - not compatible with Windows platform
  *
  * @package    report_patches
- * @category report
  * @subpackage cli
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
  */
 
 // Abusive PSR12 rule : adds useless spaces in string concatenation.
