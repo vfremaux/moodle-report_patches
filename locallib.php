@@ -34,6 +34,7 @@ define('END_MATCHED', 2);
 
 /**
  * scans the complete code base for patches
+ * @param string $path
  * @SuppressWarnings(PHPMD.CyclomaticComplexity)
  * @SuppressWarnings(PHPMD.NPathComplexity)
  * @SuppressWarnings(PHPMD.ExcessiveMethodLength)
