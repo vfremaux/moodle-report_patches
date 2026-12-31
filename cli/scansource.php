@@ -53,7 +53,7 @@ $clivmoodleprecheck = true;
 require(dirname(dirname(dirname(dirname(__FILE__)))).'/config.php');
 
 if (!isset($CFG->dirroot)) {
-    die ('$CFG->dirroot must be explicitely defined in moodle config.php for this script to be used');
+    die('$CFG->dirroot must be explicitely defined in moodle config.php for this script to be used');
 }
 
 require_once($CFG->dirroot.'/lib/clilib.php');
@@ -61,7 +61,7 @@ require_once($CFG->dirroot.'/lib/clilib.php');
 // Cli only functions.
 
 // Now get cli options.
-list($options, $unrecognized) = cli_get_params(
+[$options, $unrecognized] = cli_get_params(
     ['host'              => false,
           'debug'             => false,
           'help'              => false,

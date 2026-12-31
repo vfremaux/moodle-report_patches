@@ -30,7 +30,6 @@ defined('MOODLE_INTERNAL') || die;
 // phpcs:disable PSR12.Operators.OperatorSpacing.NoSpaceAfter
 
 if ($hassiteconfig) {
-
     $label = get_string('patches', 'report_patches');
     $pageurl = new moodle_url('/report/patches/index.php');
     $ADMIN->add('reports', new admin_externalpage('reportpatchesaccess', $label, $pageurl, 'moodle/site:config'));
