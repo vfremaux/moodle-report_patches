@@ -40,7 +40,6 @@ function xmldb_report_patches_upgrade($oldversion = 0) {
     $dbman = $DB->get_manager();
 
     if ($oldversion < 2016103000) {
-
         // Convert settings to component scoped settings.
         set_config('openpattern', $CFG->report_patches_openpattern, 'report_patches');
         set_config('closepattern', $CFG->report_patches_closepattern, 'report_patches');
