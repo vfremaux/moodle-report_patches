@@ -117,7 +117,7 @@ function report_patches_scan($path) {
                         }
                         break;
 
-                    case END_MATCHED :
+                    case END_MATCHED:
                         while ($i <= $maxline - 1 && !preg_match("/{$openpattern}\\s*:\\s*(.*)/", $buffer[$i], $matches)) {
                             $i++;
                         }
