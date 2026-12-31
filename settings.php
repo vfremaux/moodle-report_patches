@@ -15,10 +15,12 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
+ * Global settings of the report_patches plugin.
+ *
  * @author Valery Fremaux valery@valeisti.fr
  * @license http://www.gnu.org/copyleft/gpl.html GNU Public License
  * @package report_patches
- * @category report
+ * @copyright   2026 Valery Fremaux <https://www.activeprolearn.com>
  */
 
 defined('MOODLE_INTERNAL') || die;
